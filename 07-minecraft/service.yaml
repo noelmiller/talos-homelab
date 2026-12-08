@@ -21,3 +21,7 @@ spec:
       port: 19132
       targetPort: bedrock
       protocol: UDP
+    - name: bedrock-signal
+      port: 19132
+      targetPort: bedrock-signal
+      protocol: TCP
