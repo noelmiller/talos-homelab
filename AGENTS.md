@@ -54,7 +54,7 @@ Helm charts are pulled into `<layer>/charts/` by `--enable-helm`. That directory
 
 ## Pitfalls
 
-- **Server-side-apply apps** (`monitoring`, `coder`, `forgejo`, `keycloak`, `velero`, `n8n`, `outline` and `bookorbit`) can keep a field that was *removed* in git if a stale field manager still owns it, and the app still reports `Synced`. After such a change, check the live object. Never `kubectl apply --server-side` over an Argo-managed layer. Use `kubectl diff` or `--dry-run=server` instead. The fix is described in the README's GitOps section.
+- **Server-side-apply apps** (`minecraft`, `monitoring`, `coder`, `forgejo`, `keycloak`, `velero`, `n8n`, `outline` and `bookorbit`) can keep a field that was *removed* in git if a stale field manager still owns it, and the app still reports `Synced`. After such a change, check the live object. Never `kubectl apply --server-side` over an Argo-managed layer. Use `kubectl diff` or `--dry-run=server` instead. The fix is described in the README's GitOps section.
 - **Secret-only changes** do not restart pods that read the Secret as env vars. Restart the workload after the sync.
 - **`kubectl rollout restart`** writes an annotation into the pod template, which Argo CD reports as drift. Delete pods instead when you only need fresh ones.
 - **Talos/Kubernetes upgrades** go through Omni, not `talosctl upgrade`. Follow the README's "Upgrading via Omni" runbook, which starts with taking backups first.
