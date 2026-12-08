@@ -60,6 +60,25 @@ Terraform working directories, plans, state, and `terraform.tfvars` are
 ignored by Git. Terraform state still contains infrastructure details and
 should be stored or backed up securely.
 
+### Recovering lost state
+
+There is no remote backend, so state exists only where `terraform apply` last
+ran. Without it, `terraform plan` proposes a second relay and firewall. Never
+apply that. Import the existing resources instead:
+
+```bash
+linode-cli linodes list --label game-relay      # instance ID
+linode-cli firewalls list --label game-relay    # firewall ID
+terraform import linode_instance.relay <instance-id>
+terraform import linode_firewall.relay <firewall-id>
+terraform plan
+```
+
+The instance ignores `image`, `authorized_keys` and `metadata`, which the API
+does not return after creation, so the plan does not replace it. The firewall
+plan may rewrite every rule position, because the inbound rules are an ordered
+list. Check that the resulting set of rules is unchanged before applying.
+
 ## Configure credentials
 
 Terraform reads the Linode API token from `LINODE_TOKEN`. To avoid placing the

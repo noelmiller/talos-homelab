@@ -12,3 +12,4 @@ cloudflare-secret.yaml
 !**/*.tfvars.example
 **/crash.log
 **/tfplan
+**/*.tfplan
