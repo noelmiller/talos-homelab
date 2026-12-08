@@ -74,7 +74,10 @@ resource "linode_instance" "relay" {
 
   lifecycle {
     prevent_destroy = true
-    ignore_changes  = [metadata[0].user_data]
+    # These only apply when the Linode is created, and the API does not return
+    # them, so an imported instance would otherwise plan a replacement. nftables
+    # changes are pushed by hand (see README), not through user_data.
+    ignore_changes = [image, authorized_keys, metadata]
   }
 }
 
