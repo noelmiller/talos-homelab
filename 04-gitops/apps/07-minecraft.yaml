@@ -20,3 +20,8 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      # Bedrock uses the same port over UDP (gameplay) and TCP (NetherNet
+      # signaling). Client-side apply merges Service and container ports by
+      # number alone and silently drops the second protocol; server-side apply
+      # keys them by port and protocol.
+      - ServerSideApply=true
