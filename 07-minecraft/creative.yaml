@@ -51,6 +51,10 @@ spec:
               value: "FALSE"
             - name: SPAWN_PROTECTION
               value: "0"
+            # NetherNet: tell Bedrock clients to reach Geyser via the Linode relay
+            # (public) or the MetalLB IP (LAN) rather than the STUN-detected home IP.
+            - name: JVM_OPTS
+              value: -DgeyserAdvertiseAddresses=172.233.217.64:19133,10.42.0.13:19133
           ports:
             - name: java
               containerPort: 25565
@@ -58,6 +62,10 @@ spec:
             - name: bedrock
               containerPort: 19132
               protocol: UDP
+            # Geyser's NetherNet built-in signaling (HTTP) shares the Bedrock port over TCP.
+            - name: bedrock-signal
+              containerPort: 19132
+              protocol: TCP
           startupProbe:
             tcpSocket:
               port: java
@@ -155,3 +163,7 @@ spec:
       port: 19133
       targetPort: bedrock
       protocol: UDP
+    - name: bedrock-signal
+      port: 19133
+      targetPort: bedrock-signal
+      protocol: TCP

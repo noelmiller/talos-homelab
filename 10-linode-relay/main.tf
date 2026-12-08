@@ -15,6 +15,16 @@ locals {
       source      = "0.0.0.0/0"
       ports       = "25566"
     }
+    minecraft-survival-bedrock-tcp = {
+      description = "Minecraft survival Bedrock NetherNet signaling"
+      source      = "0.0.0.0/0"
+      ports       = "19132"
+    }
+    minecraft-creative-bedrock-tcp = {
+      description = "Minecraft creative Bedrock NetherNet signaling"
+      source      = "0.0.0.0/0"
+      ports       = "19133"
+    }
   }
 
   udp_ingress = {

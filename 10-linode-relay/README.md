@@ -195,8 +195,10 @@ The Cloud Firewall uses a default-deny inbound policy and permits only:
 | 41641 | UDP | Tailscale direct connections |
 | 25565 | TCP | Minecraft survival Java |
 | 19132 | UDP | Minecraft survival Bedrock |
+| 19132 | TCP | Minecraft survival Bedrock NetherNet signaling |
 | 25566 | TCP | Minecraft creative Java |
 | 19133 | UDP | Minecraft creative Bedrock |
+| 19133 | TCP | Minecraft creative Bedrock NetherNet signaling |
 | 8211 | UDP | Palworld gameplay |
 | 27015 | UDP | Palworld community discovery |
 
@@ -206,8 +208,10 @@ The nftables rules translate those public ports as follows:
 |---:|---|
 | `25565/TCP` | `10.42.0.12:25565` |
 | `19132/UDP` | `10.42.0.12:19132` |
+| `19132/TCP` | `10.42.0.12:19132` |
 | `25566/TCP` | `10.42.0.13:25566` |
 | `19133/UDP` | `10.42.0.13:19133` |
+| `19133/TCP` | `10.42.0.13:19133` |
 | `8211/UDP` | `10.42.0.14:8211` |
 | `27015/UDP` | `10.42.0.14:27015` |
 
@@ -238,7 +242,14 @@ From a network outside the homelab, verify the public Java ports:
 ```bash
 nc -zvw5 172.233.217.64 25565
 nc -zvw5 172.233.217.64 25566
+nc -zvw5 172.233.217.64 19132
+nc -zvw5 172.233.217.64 19133
 ```
+
+Bedrock Edition 26.60 and later connects only over NetherNet. Geyser's
+built-in signaling listens over TCP on the same port as Bedrock gameplay over
+UDP, so both protocols must be forwarded. Geyser advertises
+`172.233.217.64` through `-DgeyserAdvertiseAddresses` in `07-minecraft/`.
 
 Use Minecraft Bedrock and Palworld clients for protocol-level UDP testing.
 Inspect nftables counters to confirm that packets reach each forwarding rule:
