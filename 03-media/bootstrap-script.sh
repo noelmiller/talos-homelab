@@ -56,7 +56,7 @@ curl -sf "$SAB_URL/api?mode=set_config&section=categories&name=movies&dir=movies
 echo "Configuring Sonarr..."
 if ! curl -sf "$SONARR_URL/api/v3/downloadclient" -H "X-Api-Key: $SONARR_KEY" | grep -q '"name":[[:space:]]*"SABnzbd"'; then
   curl -sf -X POST "$SONARR_URL/api/v3/downloadclient" -H "X-Api-Key: $SONARR_KEY" -H "Content-Type: application/json" \
-    -d "{\"enable\":true,\"protocol\":\"usenet\",\"priority\":1,\"name\":\"SABnzbd\",\"implementation\":\"Sabnzbd\",\"configContract\":\"SabnzbdSettings\",\"fields\":[{\"name\":\"host\",\"value\":\"sabnzbd.media.svc.cluster.local\"},{\"name\":\"port\",\"value\":8080},{\"name\":\"apiKey\",\"value\":\"$SAB_KEY\"},{\"name\":\"category\",\"value\":\"tv\"},{\"name\":\"useSsl\",\"value\":false}]}" >/dev/null
+    -d "{\"enable\":true,\"protocol\":\"usenet\",\"priority\":1,\"removeFailedDownloads\":true,\"name\":\"SABnzbd\",\"implementation\":\"Sabnzbd\",\"configContract\":\"SabnzbdSettings\",\"fields\":[{\"name\":\"host\",\"value\":\"sabnzbd.media.svc.cluster.local\"},{\"name\":\"port\",\"value\":8080},{\"name\":\"apiKey\",\"value\":\"$SAB_KEY\"},{\"name\":\"category\",\"value\":\"tv\"},{\"name\":\"useSsl\",\"value\":false}]}" >/dev/null
 fi
 if ! curl -sf "$SONARR_URL/api/v3/rootfolder" -H "X-Api-Key: $SONARR_KEY" | grep -q '"path":[[:space:]]*"/data/media/tv"'; then
   curl -sf -X POST "$SONARR_URL/api/v3/rootfolder" -H "X-Api-Key: $SONARR_KEY" -H "Content-Type: application/json" -d '{"path":"/data/media/tv"}' >/dev/null
@@ -65,7 +65,7 @@ fi
 echo "Configuring Radarr..."
 if ! curl -sf "$RADARR_URL/api/v3/downloadclient" -H "X-Api-Key: $RADARR_KEY" | grep -q '"name":[[:space:]]*"SABnzbd"'; then
   curl -sf -X POST "$RADARR_URL/api/v3/downloadclient" -H "X-Api-Key: $RADARR_KEY" -H "Content-Type: application/json" \
-    -d "{\"enable\":true,\"protocol\":\"usenet\",\"priority\":1,\"name\":\"SABnzbd\",\"implementation\":\"Sabnzbd\",\"configContract\":\"SabnzbdSettings\",\"fields\":[{\"name\":\"host\",\"value\":\"sabnzbd.media.svc.cluster.local\"},{\"name\":\"port\",\"value\":8080},{\"name\":\"apiKey\",\"value\":\"$SAB_KEY\"},{\"name\":\"movieCategory\",\"value\":\"movies\"},{\"name\":\"useSsl\",\"value\":false}]}" >/dev/null
+    -d "{\"enable\":true,\"protocol\":\"usenet\",\"priority\":1,\"removeFailedDownloads\":true,\"name\":\"SABnzbd\",\"implementation\":\"Sabnzbd\",\"configContract\":\"SabnzbdSettings\",\"fields\":[{\"name\":\"host\",\"value\":\"sabnzbd.media.svc.cluster.local\"},{\"name\":\"port\",\"value\":8080},{\"name\":\"apiKey\",\"value\":\"$SAB_KEY\"},{\"name\":\"movieCategory\",\"value\":\"movies\"},{\"name\":\"useSsl\",\"value\":false}]}" >/dev/null
 fi
 if ! curl -sf "$RADARR_URL/api/v3/rootfolder" -H "X-Api-Key: $RADARR_KEY" | grep -q '"path":[[:space:]]*"/data/media/movies"'; then
   curl -sf -X POST "$RADARR_URL/api/v3/rootfolder" -H "X-Api-Key: $RADARR_KEY" -H "Content-Type: application/json" -d '{"path":"/data/media/movies"}' >/dev/null
