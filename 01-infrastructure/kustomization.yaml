@@ -75,7 +75,7 @@ helmCharts:
     repo: https://charts.jetstack.io
     releaseName: cert-manager
     namespace: cert-manager
-    version: v1.21.3
+    version: v1.22.0
     includeCRDs: true
     valuesInline:
       crds:
@@ -85,7 +85,7 @@ helmCharts:
     repo: https://argoproj.github.io/argo-helm
     releaseName: argocd
     namespace: argocd
-    version: 10.20.9
+    version: 10.20.14
     includeCRDs: true
     valuesInline:
       global:
