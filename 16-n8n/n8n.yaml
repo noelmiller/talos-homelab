@@ -48,7 +48,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: n8n
-          image: n8nio/n8n:2.50.8@sha256:ee7b3e874b0e178087d9533c72b07d5d96faa8ebd0cb920f762ad9d75dcbbd08
+          image: n8nio/n8n:2.50.24@sha256:ea2b05764aefbda3fbe9cea360bb621c4b0b4c2db94e25df838580e4eaa45aae
           env:
             - name: DB_TYPE
               value: postgresdb
