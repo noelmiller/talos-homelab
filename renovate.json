@@ -7,6 +7,8 @@
   "schedule": [
     "every weekend"
   ],
+  "prConcurrentLimit": 20,
+  "prHourlyLimit": 0,
   "kubernetes": {
     "managerFilePatterns": [
       "/^03-media/.+\\.yaml$/",
@@ -109,25 +111,6 @@
         "03-media/ombi-mysql.yaml"
       ],
       "allowedVersions": "/^8\\.4(?:\\.|$)/"
-    },
-    {
-      "matchManagers": [
-        "kustomize"
-      ],
-      "matchDepTypes": [
-        "HelmChart"
-      ],
-      "groupName": "cluster helm charts"
-    },
-    {
-      "description": "UniFi chart patch releases can carry major UniFi OS and Network app upgrades with data migrations, so keep them out of the grouped chart PR. Must come after the rule above to override its groupName.",
-      "matchManagers": [
-        "kustomize"
-      ],
-      "matchPackageNames": [
-        "unifi-os-server"
-      ],
-      "groupName": "unifi"
     },
     {
       "description": "Geyser and Floodgate move together with Paper; bump them in one PR",
