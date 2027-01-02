@@ -1,10 +1,8 @@
 initContainers:
   # Backblaze B2 is reached through its S3-compatible API.
-  # A release candidate on purpose: up to v1.14.2 the plugin sends an empty
-  # `x-amz-tagging` header on every upload, which B2 rejects (InvalidArgument),
-  # failing every backup. v1.14.3 fixes that (plugin PR #309) and a second
-  # `checksumAlgorithm: ""` bug (#313). Renovate moves this to the stable
-  # release once it exists.
+  # Requires v1.14.3+ (fixes empty `x-amz-tagging` on B2 uploads and
+  # `checksumAlgorithm: ""` handling) and stays on v1.14.x to match Velero
+  # v1.18.x (pinned in renovate.json).
   - name: velero-plugin-for-aws
     image: velero/velero-plugin-for-aws:v1.14.4@sha256:c85a7fa803569e3128c33e4f5766f84ab156c8d171c9f1dd2715581d45ce98fa
     imagePullPolicy: IfNotPresent
