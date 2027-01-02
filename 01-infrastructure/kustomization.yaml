@@ -15,7 +15,7 @@ helmCharts:
     repo: https://helm.traefik.io/traefik
     releaseName: traefik
     namespace: traefik
-    version: 41.7.1
+    version: 43.4.0
     includeCRDs: true
     valuesInline:
       providers:
@@ -25,14 +25,15 @@ helmCharts:
           enabled: false
         kubernetesGateway:
           enabled: true
-          # Must stay off: Traefik 3.7 lists TCPRoute/TLSRoute at v1alpha2,
-          # which the standard-channel CRDs above do not serve. With it on the
-          # provider never syncs and every route disappears (default cert,
+          # Must stay off: Traefik lists experimental CRDs that the
+          # standard-channel Gateway API bundle above does not serve. With it on
+          # the provider never syncs and every route disappears (default cert,
           # 404 everywhere). TCP routing uses Traefik's own IngressRouteTCP
           # via the kubernetesCRD provider instead.
           experimentalChannel: false
       service:
-        type: LoadBalancer
+        spec:
+          type: LoadBalancer
       ports:
         web:
           port: 8000
