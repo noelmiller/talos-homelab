@@ -85,7 +85,7 @@ helmCharts:
     repo: https://argoproj.github.io/argo-helm
     releaseName: argocd
     namespace: argocd
-    version: 10.20.9
+    version: 10.21.2
     includeCRDs: true
     valuesInline:
       global:
