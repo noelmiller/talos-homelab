@@ -113,6 +113,19 @@
       "allowedVersions": "/^8\\.4(?:\\.|$)/"
     },
     {
+      "description": "Keep velero-plugin-for-aws on v1.14.x to match Velero v1.18.x; bump when upgrading Velero to v1.19.x",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "velero/velero-plugin-for-aws"
+      ],
+      "matchFileNames": [
+        "15-velero/velero-values.yaml"
+      ],
+      "allowedVersions": "/^v?1\\.14(?:\\.|$)/"
+    },
+    {
       "description": "Geyser and Floodgate move together with Paper; bump them in one PR",
       "matchDatasources": [
         "custom.geysermc"

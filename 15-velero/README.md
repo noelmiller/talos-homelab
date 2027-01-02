@@ -1,7 +1,7 @@
 # Velero
 
 This application installs [Velero](https://velero.io/) from the official
-`vmware-tanzu/velero` chart and backs the cluster up to a
+`velero-io/velero` chart and backs the cluster up to a
 [Backblaze B2](https://www.backblaze.com/cloud-storage) bucket through B2's
 S3-compatible API. It is the cluster's only off-node backup.
 
@@ -290,5 +290,5 @@ and LoadBalancer addresses.
 
 The plugin image in `velero-values.yaml` and the chart are bumped separately
 by Renovate; check the
-[plugin compatibility table](https://github.com/vmware-tanzu/velero-plugin-for-aws#compatibility)
+[plugin compatibility table](https://github.com/velero-io/velero-plugin-for-aws#compatibility)
 when a Velero minor version changes.
